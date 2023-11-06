@@ -2,27 +2,32 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import * as jspdf from 'jspdf';
 import html2canvas from 'html2canvas';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-pop-resarcimiento',
   templateUrl: './pop-resarcimiento.component.html',
-  styleUrls: ['./pop-resarcimiento.component.css']
+  styleUrls: ['./pop-resarcimiento.component.css'],
+  providers:[MessageService]
 })
 export class PopResarcimientoComponent {
 
   downloading = false; // Agregar una variable para rastrear el estado de descarga
 
 
-  constructor(public dialogRef: MatDialogRef<PopResarcimientoComponent>) {}
+  constructor(public dialogRef: MatDialogRef<PopResarcimientoComponent>, private messageService: MessageService) {}
 
   
   closeModal() {
     this.dialogRef.close();
   }
 
-
+  showSuccess() {
+   
+}
 
   downloadAsPDF() {
+    this.messageService.add({ severity: 'info', summary: 'Descargando...', detail: 'Iniciando Descarga del Archivo' });
     this.downloading = true; // Cambiar el estado a "descargando" al hacer clic en el botón
 
 

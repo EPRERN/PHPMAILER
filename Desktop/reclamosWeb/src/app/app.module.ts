@@ -14,9 +14,12 @@ import { EmailComponent } from './components/popups/email/email.component';
 import { ResarcimientoComponent } from './components/popups/resarcimiento/resarcimiento.component';
 import { PopResarcimientoComponent } from './components/popups/pop-resarcimiento/pop-resarcimiento.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
-
 import { MatDialogModule } from '@angular/material/dialog';
+import { ToastModule } from 'primeng/toast';
+import { FileUploadModule } from 'primeng/fileupload';
+import { FileUploadComponent } from './components/file-upload/file-upload.component';
+
+
 
 @NgModule({
   declarations: [
@@ -24,7 +27,8 @@ import { MatDialogModule } from '@angular/material/dialog';
     FormularioComponent,
     EmailComponent,
     ResarcimientoComponent,
-    PopResarcimientoComponent
+    PopResarcimientoComponent,
+    FileUploadComponent
   ],
   imports: [
     BrowserModule,
@@ -36,7 +40,10 @@ import { MatDialogModule } from '@angular/material/dialog';
     DropdownModule,
     DividerModule,
     BrowserAnimationsModule,
-    MatDialogModule
+    MatDialogModule,
+    ToastModule,
+    FileUploadModule
+    
   ],
   providers: [],
   bootstrap: [AppComponent]
