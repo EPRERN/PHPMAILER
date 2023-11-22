@@ -12,22 +12,22 @@ require 'vendor/autoload.php';
 $mail = new PHPMailer(true);
 
 try {
-    //Server settings
-    $mail->SMTPDebug = 0;      //0=inactivo  2=activo el debug                //Enable verbose debug output
-    $mail->isSMTP();                                            //Send using SMTP
-    $mail->Host       = 'mail.eprern.gov.ar';                     //Set the SMTP server to send through
-    $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-    $mail->Username   = 'administrador@eprern.gov.ar';                     //SMTP username
-    $mail->Password   = 'c1G482ur@37';                               //SMTP password
-    $mail->SMTPSecure = 'tls';    //si tiene SSL le pongo 'ssl' sino 'tls'        //Enable implicit TLS encryption
-    $mail->Port       = 587;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+  //Server settings
+  $mail->SMTPDebug = 0;            
+  $mail->isSMTP();                                 
+  $mail->Host       = 'mail.eprern.gov.ar';                     
+  $mail->SMTPAuth   = true;       
+  $mail->SMTPAutoTLS = false;
+                            
+  $mail->Username   = 'administrador@eprern.gov.ar';                     
+  $mail->Password   = 'c1G482ur@37';
+  $mail->SMTPSecure = '';  // Sin SSL ni TLS                
+  $mail->Port       = 587;                                    
 
-    //Recipients
-    $mail->setFrom('administrador@eprern.gov.ar', 'admin');
-    $mail->addAddress('lavila@eprern.gov.ar');     //Add a recipient
-    $mail->addAddress('dsilvera@eprern.gov.ar');        
-    $mail->addAddress('pbejarano@eprern.gov.ar');           //Name is optional
-   
+  $mail->setFrom('administrador@eprern.gov.ar', 'admin');
+  $mail->addAddress('lavila@eprern.gov.ar');     
+  $mail->addAddress('dsilvera@eprern.gov.ar');        
+  $mail->addAddress('pbejarano@eprern.gov.ar');          
    
    
     // $mail->addReplyTo('info@example.com', 'Information');
@@ -43,9 +43,9 @@ try {
 
     //Content
     $mail->isHTML(true);                                  //Set email format to HTML
-    $mail->Subject = 'Here is the subject';
+    $mail->Subject = 'Hola Mundo desde PHP';
     $mail->Body    = 'This is the HTML message body <b>in bold!</b>';
-    $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
+    
 
     $mail->send();
     echo 'Message has been sent';
